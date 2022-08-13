@@ -1,0 +1,41 @@
+**SSL HANDSHAKE:** most complex part of SSL; allows server and client to authenticate each other and to negotiate an encryption and MAC algorithm anc cryptographic keys to be used to protect the data sent in SSL record. 
+It consists of 4 phases:
+
+PHASE 1: ESTABLISH SECURITY CAPABILITIES 
+PHASE 2: SERVER AUTHENTICATION AND KEY EXCHANGE
+PHASE 3: CLIENT AUTHENTICATION AND KEY EXCHANGE
+PHASE 4: FINISH
+
+PHASE 1:
+* exchange is initiated by the CLIENT by sending _client_hello message_
+* which contains following parameters:
+1. Version
+2. Random
+3. Session ID
+4. Cipher Suite (list of cipher suites proposed by client)
+5. Compression Method
+
+* After client_hello, client waits for server_hello message, which contains:
+1. Version 
+2. Random
+3. Session ID
+4. Cipher Suite (Selected one)
+5. Compression Method
+
+PHASE 2:
+* Server begins by sending its certificate
+* **certificate message ** is required for any agreed-on key exchange method except "Anonymous Diffie-Hellman"
+* a server_key_exhange message is required; not required in case of server has sent the cert with "Diffie-Hellman" parameters or "RSA key exchange" is to be used
+
+* the final message in phase 2 is the server_done message.
+
+PHASE 3:
+* client verifies if the server_hello parameters are acceptable.
+* if all is satisfactory, the client sends one or more messages back to the server.
+* if the server has requested a certificate, the client begins this phase by sending a certificate message.
+* If no suitable certificate is available, the client sends a no_certificate alert instead.
+* Next is the client_key_exchange message, which must be sent in this phase.
+* Finally, in this phase, the client may send a certificate_verify message to provide explicit verification of a client certificate.
+
+PHASE 4:
+FINISH
